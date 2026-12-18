@@ -1,0 +1,355 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d6ebfc"><meta name="description" content="Jemputan majlis pertunangan Danny & Shafina, 26 Disember 2026"><title>Danny & Shafina | Kad Jemputan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdf7;color:#294862;font-family:Georgia,serif}main{max-width:800px;margin:auto}section{display:flex;justify-content:center;align-items:center;position:relative}section img{width:100%;height:auto;display:block}#cover{max-width:650px;margin:auto}.calendar{padding:20px 0 35px}.extra{max-width:680px;margin:0 auto;padding:10px 12px 25px}.extra img{width:100%;height:auto;display:block}.actions{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:4;background:#fffdf7f5;padding:7px;border:1px solid #cbbd9c;border-radius:30px;box-shadow:0 8px 28px #29486220;max-width:calc(100vw - 16px);overflow-x:auto}button,a.action{font:500 12px system-ui,sans-serif;border:1px solid #b6cddd;border-radius:24px;padding:11px 14px;color:#294862;background:#d6ebfc;cursor:pointer;text-decoration:none;white-space:nowrap}button:focus-visible,a:focus-visible{outline:3px solid #294862;outline-offset:3px}footer{text-align:center;padding:30px 20px 120px;font:italic 17px/1.6 Georgia,serif}.location-card{width:100%;padding:50px 20px;text-align:center;border:1px solid #cab994;background:linear-gradient(135deg,#fffdf7,#e7f2fc);border-radius:160px 160px 8px 8px}.location-kicker{font:10px system-ui;letter-spacing:.2em}.location-ornament{display:block;font-size:30px;color:#a88c59;margin-top:24px}.location-card h2{font:46px "Great Vibes",cursive;margin:10px 0}.location-card p{line-height:1.8}.map-link{display:inline-block;margin-top:12px}main>section>img{filter:saturate(.5);mix-blend-mode:multiply}@media(max-width:520px){button,a.action{padding:12px 10px;font-size:11px}.actions{gap:3px;padding:5px}footer{font-size:15px}}
+/* Opening invitation: sky-blue paper, porcelain florals and a hinged 3D flap. */
+body.intro-active { overflow: hidden; }
+.intro {
+  --sky: #70b9e1;
+  --ink: #376c8d;
+  position: fixed; inset: 0; z-index: 20; overflow: auto;
+  display: grid; place-items: center; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 52%, #e4f4fc 0, #f6fbfd 43%, #fffefa 80%);
+  color: var(--ink);
+  transition: opacity .75s ease, visibility .75s ease;
+  overscroll-behavior: contain;
+}
+.intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro::before, .intro::after {
+  content: ''; position: fixed; width: 65vw; height: 65vw; max-width: 700px; max-height: 700px;
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, #c9e9f66b, #d9eef200 68%);
+}
+.intro::before { left: -32vw; top: -24vw; }
+.intro::after { right: -28vw; bottom: -28vw; }
+.intro-inner {
+  position: relative; width: min(100%, 620px); text-align: center;
+  padding: max(32px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
+  margin: auto; display: flex; flex-direction: column; align-items: center;
+}
+.opening-crest { width: 76px; height: 44px; color: #8eb7c8; margin: 0 0 15px; }
+.opening-kicker { margin: 0 0 18px; font: 500 9px/1.6 system-ui,sans-serif; letter-spacing: .28em; color: #698ba0; }
+.opening-names {
+  margin: 0; font: 400 clamp(52px, 13vw, 69px)/1.12 "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
+  color: #367ba6; font-style: italic; font-weight: 400;
+}
+.opening-names > span { display: block; }
+.opening-names .opening-amp { display: inline; color: #9bb9c8; font: italic .5em Georgia,serif; vertical-align: .17em; margin-right: 5px; }
+.opening-description { margin: 14px 0 0; font: italic 17px/1.5 "Cormorant Garamond",Georgia,serif; color: #7694a5; }
+.envelope-button {
+  display: block; width: min(100%, 430px); position: relative; padding: 0; margin: 55px 0 0;
+  border: 0; border-radius: 8px; background: transparent; cursor: pointer; color: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.envelope-button:focus-visible { outline: 2px solid #588eae; outline-offset: 13px; }
+.envelope-button:disabled { cursor: default; }
+.envelope-scene {
+  display: block; position: relative; width: 100%; aspect-ratio: 1.62;
+  perspective: 1200px; transform: translateY(0) rotate(-3deg);
+  transition: transform .55s cubic-bezier(.2,.7,.3,1);
+}
+.envelope-scene::after {
+  content: ''; position: absolute; left: 10%; right: 5%; bottom: -18%; height: 25%; z-index: -1;
+  background: radial-gradient(ellipse, #548ba638, #548ba600 70%); filter: blur(6px);
+  transition: opacity .5s, transform .5s;
+}
+.env-back, .env-letter, .env-side, .env-front, .env-flap, .env-flap-face, .env-seal { position: absolute; display: block; }
+.env-back {
+  inset: 0; border-radius: 8px;
+  background: linear-gradient(140deg, #a4d4ef, #83b9d9 75%, #6099bd);
+  box-shadow: 0 16px 30px #4b86a626, 0 4px 7px #6495ae24, inset 0 0 0 1px #c9e6f2;
+}
+.env-back::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 3px;
+  background: repeating-linear-gradient(35deg, #ffffff0a 0 1px, transparent 1px 5px), linear-gradient(135deg, #8bbbd3, #b0d9e9);
+  box-shadow: inset 0 0 16px #43708d26;
+}
+.env-letter {
+  z-index: 2; left: 8%; width: 84%; top: 5%; height: 91%; padding: 16px 8px;
+  border-radius: 6px; border: 1px solid #d7e5e7;
+  background: linear-gradient(135deg,#fffef9,#fff 40%,#f1f9fc);
+  box-shadow: 0 2px 10px #305e7924;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+  font: 10px/1.4 Georgia,serif; color: #6c8a9b;
+  transition: transform 1.1s cubic-bezier(.24,.7,.3,1) .8s;
+}
+.env-letter::before { content: ''; position: absolute; inset: 9px; border: 1px solid #b9d5e1; border-radius: 3px; }
+.env-letter::after { content: ''; position: absolute; inset: 13px; border: 1px solid #e5eff2; border-radius: 2px; }
+.env-letter strong { font: italic clamp(22px, 6.8vw, 34px)/1.2 "Great Vibes","Snell Roundhand",cursive; color: #4b88ac; white-space: nowrap; }
+.env-letter-label { font: 500 7px/1.4 system-ui,sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.env-letter .env-ornament { width: 30px; height: 23px; color: #80b3cc; }
+.env-letter-rule { width: 50px; height: 1px; background: linear-gradient(90deg,transparent,#a0c3d5,transparent); margin: 3px 0; }
+.env-side { z-index: 3; inset: 0; border-radius: 7px; }
+.env-side-left { background: linear-gradient(115deg,#bcE3f5,#91c9e7); clip-path: polygon(0 0,54% 54%,0 100%); }
+.env-side-right { background: linear-gradient(245deg,#a8d7f0,#80b9db); clip-path: polygon(100% 0,46% 54%,100% 100%); }
+.env-front {
+  z-index: 4; inset: 0; border-radius: 0 0 8px 8px;
+  clip-path: polygon(0 100%,0 98%,48% 42%,52% 42%,100% 98%,100% 100%);
+  background: linear-gradient(160deg,#c9eafa,#a2d3ee 60%,#8ec5e3);
+  box-shadow: inset 0 -2px 2px #66a0c04d;
+}
+.env-front::before { content: ''; position: absolute; width: 73%; height: 73%; left: 13.5%; top: 57%; transform: rotate(45deg); border: 1px solid #effaff8c; }
+.env-flap {
+  z-index: 5; inset: -1px 0 auto; height: 59%; transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform .95s cubic-bezier(.4,0,.2,1) .2s;
+}
+.env-flap-face { inset: 0; clip-path: polygon(0 0,100% 0,51% 98%,50% 100%,49% 98%); border-radius: 7px 7px 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.env-flap-outside { background: linear-gradient(155deg,#dbf1fc 0%,#b7dff5 48%,#8dc4e5 100%); }
+.env-flap-outside::before { content: ''; position: absolute; inset: 4px 6px 7px; clip-path: polygon(0 0,100% 0,50% 100%); background: linear-gradient(160deg,#e4f5fd,#bbdff2 60%,#9acbe6); }
+.env-flap-outside::after { content: ''; position: absolute; inset: 0; opacity: .2; background: repeating-linear-gradient(0deg,transparent 0 3px,#fff5 3px 4px); }
+.env-flap-inside { transform: rotateY(180deg); background: linear-gradient(180deg,#8ebad3,#b9dded); }
+.env-flap-inside::after { content: ''; position: absolute; inset: 9px; clip-path: polygon(0 0,100% 0,50% 100%); border-radius: 4px; background: repeating-linear-gradient(35deg,#e7f5fb42 0 1px,transparent 1px 8px); }
+.env-seal {
+  z-index: 6; left: 50%; top: 59%; width: 64px; aspect-ratio: 1;
+  transform: translate(-50%,-50%) rotate(3deg);
+  border: 1px solid #c4b18d; border-radius: 46% 51% 47% 50%;
+  background: radial-gradient(ellipse at 32% 20%,#fffdf2,#eee3cb 55%,#c8b797);
+  box-shadow: 0 4px 7px #527a9552, inset 1px 2px 3px #fffef8, inset -1px -2px 3px #b6a383;
+  display: grid; place-items: center;
+  transition: opacity .35s ease, transform .45s ease;
+}
+.env-seal::before { content: ''; position: absolute; inset: 5px; border: 1px solid #c7b48e; border-radius: 50%; box-shadow: inset 0 1px 2px #fff, 0 1px 2px #fff; }
+.env-seal::after { content: ''; position: absolute; inset: 8px; border: 1px solid #fff5; border-radius: 50%; }
+.env-seal span { color: #a08b65; font: italic 25px/1 "Cormorant Garamond",Georgia,serif; letter-spacing: -.12em; padding-right: 3px; text-shadow: 0 1px #fff9; }
+.env-sparkle { position: absolute; z-index: 7; color: #fff; font: 19px Georgia,serif; text-shadow: 0 0 8px #fff; animation: opening-sparkle 4s ease-in-out infinite; pointer-events: none; }
+.env-sparkle-one { top: 14%; left: 15%; }
+.env-sparkle-two { bottom: 18%; right: 11%; font-size: 13px; animation-delay: -2s; }
+.opening-date { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 33px 0 22px; color: #5e849b; font: 500 10px/1.4 system-ui,sans-serif; letter-spacing: .15em; }
+.opening-date i { width: 27px; height: 1px; background: #b7d0dd; }
+.opening-date b { font: normal 23px Georgia,serif; color: #4a809f; letter-spacing: 0; }
+.intro-label {
+  display: inline-flex; align-items: center; gap: 12px; justify-content: center;
+  padding: 15px 29px; min-height: 48px;
+  border-radius: 50px; border: 1px solid #ffffffad;
+  background: linear-gradient(120deg,#83bddd,#659fC4);
+  color: #fff; font: 500 12px/1.2 system-ui,sans-serif; letter-spacing: .05em;
+  box-shadow: 0 7px 20px #5b8fac2b, inset 0 1px #ffffff4d;
+  cursor: pointer; transition: transform .25s, box-shadow .25s, opacity .3s;
+}
+.intro-label svg { width: 16px; height: 16px; }
+.intro-label:focus-visible { outline: 2px solid #416c89; outline-offset: 4px; }
+.opening-hint { font: 10px/1.5 system-ui,sans-serif; color: #859eab; margin: 12px 0 0; letter-spacing: .02em; }
+.opening-header, .opening-date, .opening-hint, .opening-crest { transition: opacity .4s, transform .6s; }
+.intro-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.intro-floral { position: absolute; pointer-events: none; width: clamp(125px,33vw,230px); height: auto; opacity: .86; }
+.intro-floral-top { left: -45px; top: -18px; transform: rotate(7deg); }
+.intro-floral-bottom { right: -45px; bottom: 0; transform: rotate(185deg); }
+.opening-petal { position: absolute; width: 8px; height: 13px; border-radius: 85% 15% 70% 30%; background: linear-gradient(130deg,#fff,#c5e4f1); box-shadow: 0 2px 4px #729bb615; pointer-events: none; animation: opening-petal 8s ease-in-out infinite; }
+.opening-petal-one { left: 12%; top: 43%; transform: rotate(32deg); }
+.opening-petal-two { right: 14%; top: 17%; width: 6px; height: 10px; animation-delay: -3s; }
+.opening-petal-three { right: 7%; bottom: 19%; animation-delay: -5s; }
+.intro.opening .opening-header, .intro.opening .opening-crest { opacity: 0; transform: translateY(-12px); }
+.intro.opening .opening-date, .intro.opening .intro-label, .intro.opening .opening-hint { opacity: 0; pointer-events: none; }
+.intro.opening .envelope-scene { transform: translateY(12px) rotate(0); }
+.intro.opening .env-seal { opacity: 0; transform: translate(-50%,-65%) rotate(-15deg) scale(1.2); }
+.intro.opening .env-flap { transform: rotateX(180deg); }
+.intro.opening .env-flap.is-behind { z-index: 1; }
+.intro.opening .env-letter { transform: translateY(-84%) rotate(-2deg); }
+.intro.opening .envelope-button { animation: opening-finale .7s ease 2.1s forwards; }
+.intro.opening .env-sparkle { opacity: 0; animation: none; }
+@keyframes opening-finale { to { transform: translateY(-10px) scale(1.07); opacity: 0; } }
+@keyframes opening-sparkle { 0%,100% { opacity: .15; transform: scale(.65) rotate(0); } 50% { opacity: .85; transform: scale(1) rotate(12deg); } }
+@keyframes opening-petal { 0%,100% { translate: 0 0; rotate: -10deg; } 50% { translate: 5px -10px; rotate: 12deg; } }
+@media (hover:hover) and (pointer:fine) {
+  .envelope-button:not(:disabled):hover .envelope-scene { transform: translateY(-5px) rotate(-1deg); }
+  .intro-label:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #5b8fac3d; }
+}
+@media (min-width:700px) { .intro-inner { padding-top: 35px; padding-bottom: 35px; } .intro-floral-top { left: -100px; } .intro-floral-bottom { right: -100px; } }
+@media (max-height:720px) { .intro-inner { padding-top: 22px; padding-bottom: 20px; } .opening-crest { height: 30px; margin-bottom: 8px; } .opening-kicker { margin-bottom: 9px; } .opening-names { font-size: 48px; } .opening-description { margin-top: 8px; font-size: 15px; } .envelope-button { width: min(100%,340px); margin-top: 38px; } .opening-date { margin: 25px 0 17px; } }
+@media (max-height:620px) and (orientation:portrait) { .opening-crest { height: 24px; } .opening-names { font-size: 44px; } .envelope-button { width: min(100%,280px); margin-top: 28px; } .opening-date { margin: 22px 0 15px; } }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .intro, .intro *, .intro *::before, .intro *::after { animation: none !important; transition: none !important; }
+}
+
+/* Baby-blue stationery on ivory satin. Only transform/opacity animate. */
+.intro{background:#f5f0e6;background-image:radial-gradient(ellipse at 65% 35%,#ffffffa8,transparent 60%),repeating-linear-gradient(115deg,#ddd5c7 0%,#f4efe5 9%,#fffdf7 14%,#e5ddce 20%,#fffcf4 24%,#ddd5c7 34%)}
+.intro::before{display:block;position:fixed;inset:-30%;width:160%;height:160%;max-width:none;max-height:none;border-radius:45%;transform:rotate(-22deg);background:repeating-radial-gradient(ellipse at 20% 0%,transparent 0 9%,#fff9 11%,#b8ad9820 13%,transparent 17%);opacity:.6}
+.intro::after,.intro-art,.opening-crest{display:none}
+.intro-inner{width:min(100%,850px);padding:40px 0;min-height:100svh;justify-content:center}
+.opening-header{position:relative;z-index:1}
+.opening-kicker{color:#536879;font-size:9px;letter-spacing:.25em;margin:0 0 14px}
+.opening-names{font:400 clamp(38px,9vw,55px)/1.2 "Great Vibes",cursive;color:#294862}
+.opening-names>span{display:inline}.opening-names>span+span{margin-left:8px}.opening-names .opening-amp{color:#9b8356;font-size:.65em}
+.opening-description,.opening-date{display:none}
+.envelope-button{width:100%;max-width:760px;margin:40px 0 25px;border:0}
+.envelope-scene{aspect-ratio:1.35;transform:none}
+.envelope-scene::after{display:none}
+.envelope-shell{display:block;position:absolute;left:15%;top:22%;width:70%;height:64%;perspective:1200px}
+.opening-florals{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:7;pointer-events:none;transition:opacity .7s .65s,transform 1s .5s;filter:saturate(.65) drop-shadow(0 4px 3px #29486218)}
+.env-back{border-radius:3px;background:linear-gradient(135deg,#d6ebfc,#abc6de);box-shadow:0 24px 36px #514b4033,0 4px 8px #514b4026,inset 0 0 0 1px #eaf6ff}
+.env-back::after{background:repeating-linear-gradient(35deg,#fff3 0 1px,transparent 1px 4px),linear-gradient(135deg,#95b3ce,#c5dff3)}
+.env-side{border-radius:3px}.env-side-left{background:linear-gradient(115deg,#d6ebfc,#b9d4e9)}.env-side-right{background:linear-gradient(245deg,#dceefd,#a8c6df)}
+.env-front{border-radius:0 0 3px 3px;background:linear-gradient(155deg,#e0effc,#bfd9ed);box-shadow:inset 0 -1px 2px #7b9ab54a}.env-front::before{border-color:#eff8ff99}
+.env-flap{height:73%;filter:drop-shadow(0 3px 2px #3d607333)}.env-flap-face{border-radius:3px 3px 0 0}
+.env-flap-outside{background:linear-gradient(155deg,#e6f3ff,#d6ebfc 55%,#b5cfe5)}
+.env-flap-outside::before{inset:0;background:repeating-linear-gradient(21deg,#526b8b0a 0 1px,transparent 1px 3px),repeating-linear-gradient(111deg,#fff3 0 1px,transparent 1px 3px)}
+.env-flap-outside::after{display:none}.env-flap-inside{background:linear-gradient(180deg,#a9c7df,#d6ebfc)}
+.flap-inscription{position:absolute;left:8%;right:8%;top:28%;display:flex;flex-direction:column;align-items:center;color:#294862;gap:8px}
+.flap-names{font:400 clamp(22px,5.8vw,45px)/1.3 "Great Vibes",cursive;white-space:nowrap}
+.flap-rule{color:#a58c61;font:clamp(10px,2vw,17px) Georgia,serif}
+.flap-date{font:400 clamp(8px,2vw,14px)/1.3 Georgia,serif;letter-spacing:.12em}
+.env-seal{top:72%;width:clamp(51px,12vw,88px);transform:translate(-50%,-50%);border-color:#b7a16e;border-radius:44% 50% 43% 48%;background:radial-gradient(ellipse at 30% 20%,#fff5d7,#d8c496 48%,#b79b60 78%,#f5e5b9);box-shadow:0 5px 8px #364d5e55,inset 2px 2px 3px #fff5db,inset -2px -2px 3px #9c824e}
+.env-seal::before{border-color:#b19865;box-shadow:inset 0 1px 2px #fff6df,0 1px 2px #fff6df}.env-seal span{font:italic clamp(27px,6vw,43px)/1 "Cormorant Garamond",Georgia,serif;color:#76603a;letter-spacing:-.15em;text-shadow:0 1px #fff3ce}
+.env-sparkle{display:none}.env-letter{background:#fffdf7;border-color:#d2c19e}.env-letter::before{border-color:#c9b58d}.env-letter strong{font-size:clamp(18px,4.4vw,33px);color:#294862}.env-letter-label{font-size:clamp(5px,1.2vw,9px)}.env-letter{font-size:clamp(8px,1.7vw,13px);gap:4px}
+.silk-ribbon{position:absolute;display:block;z-index:1;width:12%;height:60%;border-radius:45% 10% 35% 15%;background:linear-gradient(90deg,#9ebdd5,#edf7ff 35%,#bed7ec 54%,#92b3ce 80%,#d6ebfc);box-shadow:3px 5px 7px #425b6e18}
+.ribbon-left{left:15%;top:10%;transform:rotate(-28deg)}.ribbon-right{right:17%;bottom:-4%;transform:rotate(30deg)}
+.opening-hint{border:0;background:transparent;padding:12px 20px;white-space:normal;font:italic 20px "Cormorant Garamond",Georgia,serif;color:#294862;letter-spacing:.03em;margin:10px 0 0}.opening-hint span{font:14px Georgia;color:#9b8356;margin-left:10px}.opening-hint small{display:block;font:10px system-ui,sans-serif;letter-spacing:.08em;margin-top:12px;color:#536879}
+.intro.opening .envelope-scene{transform:translateY(10px)}.intro.opening .opening-florals{opacity:0;transform:scale(1.07)}.intro.opening .env-letter{transform:translateY(-91%)}.intro.opening .silk-ribbon{opacity:0;transition:opacity .6s}
+@media(hover:hover) and (pointer:fine){.envelope-button:not(:disabled):hover .envelope-scene{transform:translateY(-3px)}}
+@media(max-width:520px){.envelope-button{margin:38px 0 28px}.flap-inscription{gap:4px}.env-letter{padding:8px 5px}.env-letter .env-ornament{height:15px}.env-letter::before{inset:5px}.env-letter::after{inset:8px}}
+@media(max-height:620px){.intro-inner{padding:24px 0}.envelope-button{width:min(100%,460px);margin:15px 0}.opening-names{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.intro *{transition:none!important;animation:none!important}}
+@media(max-width:520px){.actions{display:grid;grid-template-columns:repeat(3,1fr);width:min(92vw,390px);overflow:visible;border-radius:20px}.actions a,.actions button{text-align:center;font-size:11px;min-height:36px;padding:9px 10px}}
+
+/* Live typography keeps the complete prayer readable at every screen size. */
+#schedule{padding:28px 16px 48px;scroll-margin-top:24px}
+.prayer-card{position:relative;isolation:isolate;width:100%;padding:54px clamp(27px,7vw,80px) 38px;text-align:center;background:radial-gradient(ellipse at 0 0,#edf6fd,transparent 55%),radial-gradient(ellipse at 100% 100%,#e8f3fc,transparent 50%),#fffdf7;border:1px solid #d8e4e9;border-radius:180px 180px 8px 8px;color:#294862}
+.prayer-frame{position:absolute;inset:11px;border:1px solid #cab994;border-radius:inherit;pointer-events:none;z-index:-1}
+.prayer-crest{display:block;width:53px;height:32px;margin:8px auto 21px;color:#aa9061}
+#prayer-title{margin:0;font:400 clamp(40px,9vw,54px)/1.1 "Great Vibes",cursive;color:#294862}
+#prayer-title span{display:block;margin-top:14px;font:500 11px/1.4 "Cormorant Garamond",Georgia,serif;text-transform:uppercase;letter-spacing:.38em;padding-left:.38em}
+.prayer-monogram{font:italic 59px/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:-.16em;padding-right:.16em;margin:29px 0 23px;color:#486b83}
+.prayer-rule{display:flex;align-items:center;justify-content:center;gap:13px;color:#ab9160;margin:0 auto 27px;max-width:150px;font-size:15px}
+.prayer-rule::before,.prayer-rule::after{content:'';height:1px;flex:1;background:#cab994}
+.prayer-copy{max-width:410px;margin:0 auto;font:italic 500 clamp(19px,4.8vw,23px)/1.65 "Cormorant Garamond",Georgia,serif;text-wrap:pretty}
+.prayer-copy p{margin:0 0 16px}.prayer-copy .prayer-amen{margin-top:26px;margin-bottom:0;color:#536e7f}
+.prayer-end{margin-top:26px;color:#ab9160;font:25px/1 Georgia,serif}
+@media(max-width:390px){.prayer-card{padding-left:27px;padding-right:27px}.prayer-copy{font-size:19px}}
+/* Compact phone prayer layout: readable copy, restrained spacing. */
+@media(max-width:520px){
+#schedule{padding:14px 12px 28px;scroll-margin-top:12px}
+.prayer-card{padding:30px 25px 24px;border-radius:110px 110px 8px 8px}
+.prayer-frame{inset:8px}
+.prayer-crest{width:38px;height:23px;margin:0 auto 12px}
+#prayer-title{font-size:36px}
+#prayer-title span{font-size:10px;margin-top:7px;letter-spacing:.3em}
+.prayer-monogram{font-size:43px;margin:15px 0 12px}
+.prayer-rule{margin-bottom:17px;max-width:110px;gap:9px;font-size:12px}
+.prayer-copy{font-size:18px;line-height:1.5;max-width:340px}
+.prayer-copy p{margin-bottom:12px}
+.prayer-copy .prayer-amen{margin-top:16px;font-size:17px}
+.prayer-end{margin-top:15px;font-size:20px}
+}
+@media(max-width:360px){.prayer-card{padding-left:22px;padding-right:22px}.prayer-copy{font-size:17px;line-height:1.5}}
+
+/* Phone viewport layout: one compact dock and a fully visible cover. */
+@media(max-width:600px){
+html{scroll-padding-bottom:80px}
+#cover{width:100%;height:auto;min-height:0;padding:8px 10px 18px}
+#cover>img{width:100%;height:auto;max-height:calc(100svh - 90px);object-fit:contain}
+.actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:calc(100% - 24px);max-width:460px;padding:4px 5px;border-radius:18px;bottom:max(10px,env(safe-area-inset-bottom));overflow:hidden;background:#fffdf7f5;box-shadow:0 4px 18px #29486218;border:1px solid #d7cbae}
+.actions a.action,.actions button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 2px;font:500 10px/1.2 system-ui,sans-serif;letter-spacing:0;border:0;border-radius:12px;background:transparent;white-space:nowrap;color:#294862}
+.actions a.action:active,.actions button:active{background:#d6ebfc}
+.actions a.action[aria-current="location"]{background:#e3f0fa}
+.actions button{border-left:1px solid #ded9cc;border-radius:0}
+footer{padding-bottom:90px}
+}
+/* The cover receives programmatic focus after opening; it is not a control. */
+#cover:focus{outline:none}
+
+#details>.details-card{display:block;width:100%;height:auto;filter:saturate(.5);mix-blend-mode:multiply}
+</style><noscript><style>.intro{display:none}body.intro-active{overflow:auto}</style></noscript></head><body class="intro-active"><div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="opening-title" data-opening-version="baby-blue-satin-v4">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="petal-white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#dcebf1"/></linearGradient>
+      <linearGradient id="leaf-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c0e2ed"/><stop offset="1" stop-color="#7aafc6"/></linearGradient>
+      <filter id="petal-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#47758d" flood-opacity=".13"/></filter>
+      <g id="opening-blossom" filter="url(#petal-shadow)">
+        <g fill="url(#petal-white)" stroke="#d6e5e9" stroke-width=".45">
+          <ellipse cy="-10" rx="7" ry="12" transform="rotate(0)"/><ellipse cy="-10" rx="7" ry="12" transform="rotate(72)"/><ellipse cy="-10" rx="7" ry="12" transform="rotate(144)"/><ellipse cy="-10" rx="7" ry="12" transform="rotate(216)"/><ellipse cy="-10" rx="7" ry="12" transform="rotate(288)"/>
+        </g>
+        <circle r="4" fill="#e8d7ad"/><g fill="#c8ad77"><circle cx="-2" cy="-1" r=".8"/><circle cx="1" cy="2" r=".8"/><circle cx="2" cy="-2" r=".8"/></g>
+      </g>
+      <g id="opening-sprig">
+        <g fill="none" stroke="#9bbfce" stroke-width="1.1"><path d="M18 0C18 90 108 125 124 238M30 64C87 62 128 37 153 6M73 121C45 136 45 179 51 203M106 179C150 172 168 144 174 117"/></g>
+        <g fill="url(#leaf-blue)" opacity=".8"><path d="M25 48Q-2 23 5 3Q28 11 25 48M38 77Q44 40 66 36Q67 63 38 77M57 102Q23 97 17 75Q41 72 57 102M83 137Q80 99 100 85Q111 108 83 137M107 180Q115 144 137 144Q138 168 107 180M119 220Q94 207 88 186Q111 188 119 220M103 46Q102 21 122 15Q127 35 103 46M145 162Q141 140 159 130Q164 151 145 162M48 168Q24 159 24 140Q45 143 48 168"/></g>
+        <g fill="none" stroke="#c8d7d4" stroke-width=".8"><path d="M82 131Q124 116 136 89M113 180Q171 192 186 214M26 55Q73 24 82 4"/></g>
+        <g fill="#fdfbf1" stroke="#d7dcce" stroke-width=".7"><ellipse cx="136" cy="88" rx="4" ry="6" transform="rotate(20 136 88)"/><ellipse cx="126" cy="106" rx="3" ry="5" transform="rotate(30 126 106)"/><ellipse cx="185" cy="214" rx="4" ry="6" transform="rotate(-32 185 214)"/><ellipse cx="172" cy="202" rx="3" ry="5" transform="rotate(-48 172 202)"/><ellipse cx="82" cy="4" rx="4" ry="6"/></g>
+        <use href="#opening-blossom" transform="translate(29 55) rotate(17) scale(1.1)"/><use href="#opening-blossom" transform="translate(76 121) rotate(-14) scale(.85)"/><use href="#opening-blossom" transform="translate(111 182) rotate(23) scale(1.1)"/><use href="#opening-blossom" transform="translate(146 36) scale(.65)"/><use href="#opening-blossom" transform="translate(50 197) rotate(32) scale(.6)"/>
+      </g>
+      <g id="opening-crest-art" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M37 34C14 35 8 21 12 10M12 20Q1 18 3 9Q12 10 12 20M16 27Q3 29 2 21Q12 20 16 27M25 33Q12 39 8 32Q18 28 25 33M39 34C62 35 68 21 64 10M64 20Q75 18 73 9Q64 10 64 20M60 27Q73 29 74 21Q64 20 60 27M51 33Q64 39 68 32Q58 28 51 33"/><path d="M38 27C16 15 32 5 38 15C44 5 60 15 38 27Z"/><path d="m38 1 2 3-2 3-2-3Z"/></g>
+    </defs>
+  </svg>
+  <div class="intro-inner">
+    <div class="intro-art" aria-hidden="true">
+    <svg class="intro-floral intro-floral-top" viewBox="-10 -10 220 270" aria-hidden="true" focusable="false"><use href="#opening-sprig"/></svg>
+    <svg class="intro-floral intro-floral-bottom" viewBox="-10 -10 220 270" aria-hidden="true" focusable="false"><use href="#opening-sprig"/></svg>
+    <span class="opening-petal opening-petal-one" aria-hidden="true"></span><span class="opening-petal opening-petal-two" aria-hidden="true"></span><span class="opening-petal opening-petal-three" aria-hidden="true"></span>
+    </div>
+    <svg class="opening-crest" viewBox="0 0 76 44" aria-hidden="true" focusable="false"><use href="#opening-crest-art"/></svg>
+    <div class="opening-header">
+      <p class="opening-kicker">JEMPUTAN MAJLIS PERTUNANGAN</p>
+      <h1 class="opening-names" id="opening-title"><span>Shafina</span><span><span class="opening-amp">&amp;</span> Danny</span></h1>
+      <p class="opening-description">Seindah pertemuan, semanis ikatan.</p>
+    </div>
+    <button class="envelope-button" id="open-invitation" type="button" aria-label="Buka kad jemputan Shafina dan Danny">
+      <span class="envelope-scene" aria-hidden="true"><span class="silk-ribbon ribbon-left"></span><span class="silk-ribbon ribbon-right"></span><span class="envelope-shell">
+        <span class="env-back"></span>
+        <span class="env-letter"><svg class="env-ornament" viewBox="0 0 76 44"><use href="#opening-crest-art"/></svg><span class="env-letter-label">Dengan penuh kesyukuran</span><strong>Shafina &amp; Danny</strong><span class="env-letter-rule"></span><span>26 Disember 2026</span></span>
+        <span class="env-side env-side-left"></span><span class="env-side env-side-right"></span><span class="env-front"></span>
+        <span class="env-flap"><span class="env-flap-face env-flap-outside"><span class="flap-inscription"><span class="flap-names">Raikan Cinta</span><span class="flap-rule">❦</span><span class="flap-date">26 Disember 2026</span></span></span><span class="env-flap-face env-flap-inside"></span></span>
+        <span class="env-seal"><span>DS</span></span>
+        <span class="env-sparkle env-sparkle-one">✧</span><span class="env-sparkle env-sparkle-two">✧</span></span><img class="opening-florals" src="assets/opening-florals-v3.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </span>
+    </button>
+    <p class="opening-date"><i aria-hidden="true"></i><span>DISEMBER</span><b>26</b><span>2026</span><i aria-hidden="true"></i></p>
+    <button type="button" id="open-invitation-label" class="opening-hint">Open Invitation <span aria-hidden="true">↗</span><small>Sentuh sampul untuk membuka kad</small></button>
+  </div>
+</div>
+<main><section id="cover"><img src="assets/cover.png?v=skyblue-20261027" alt="Kad jemputan Danny dan Shafina, 26 December 2026" fetchpriority="high"></section><section id="details"><svg class="details-card" viewBox="0 0 1201 1310" width="1201" height="1310" role="img" aria-label="Jemputan daripada Kapli dan Haslina ke majlis pertunangan Che Shafina binti Mohamad Yusoff dan Danny Fitri Hakimi bin Kapli" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="details-blue"><stop offset="0" stop-color="#61cbfc"/><stop offset=".5" stop-color="#5ecafc"/><stop offset="1" stop-color="#61cbfc"/></linearGradient></defs>
+<image href="assets/details.png?v=skyblue-20261027" width="1201" height="1310"/>
+<rect x="426" y="382" width="377" height="43" fill="url(#details-blue)"/>
+<rect x="491" y="470" width="246" height="43" fill="url(#details-blue)"/>
+<g fill="#fffdf8" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="38" text-anchor="middle">
+<text x="614" y="415">KAPLI</text>
+<text x="614" y="503">HASLINA</text>
+</g></svg></section><section id="calendar" class="calendar"><img src="assets/calendar.png?v=skyblue-20261027" alt="Kalendar Disember 2026 dengan tarikh 26 ditandakan" loading="lazy"></section><section id="schedule" class="extra" aria-labelledby="prayer-title" data-design="phone-screen-v4">
+  <div class="prayer-card">
+    <div class="prayer-frame" aria-hidden="true"></div>
+    <svg class="prayer-crest" viewBox="0 0 76 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M37 34C14 35 8 21 12 10M12 20Q1 18 3 9Q12 10 12 20M16 27Q3 29 2 21Q12 20 16 27M25 33Q12 39 8 32Q18 28 25 33M39 34C62 35 68 21 64 10M64 20Q75 18 73 9Q64 10 64 20M60 27Q73 29 74 21Q64 20 60 27M51 33Q64 39 68 32Q58 28 51 33M38 27C16 15 32 5 38 15C44 5 60 15 38 27Z"/></g></svg>
+    <h2 id="prayer-title">Seuntai <span>Doa</span></h2>
+    <div class="prayer-monogram" aria-label="Danny dan Shafina">DS</div>
+    <div class="prayer-rule" aria-hidden="true"><span>✧</span></div>
+    <div class="prayer-copy">
+      <p>Ya Allah, berkatilah Majlis Pertunangan ini.</p>
+      <p>Limpahkan Baraqah dan Rahmat kepada pasangan ini.</p>
+      <p>Teguhkanlah hati dan keimanan mereka terhadapmu serta himpunkan mereka dengan kebaikan dan keberkatan di dunia dan akhirat. Kekalkanlah ikatan pertunangan mereka sehingga hari perkahwinan.</p>
+      <p class="prayer-amen">Aamiin Ya Rabbal Alamin.</p>
+    </div>
+    <div class="prayer-end" aria-hidden="true">♡</div>
+  </div>
+</section><section id="location" class="extra"><div class="location-card"><p class="location-kicker">BERSAMA MERAIKAN CINTA</p><span class="location-ornament" aria-hidden="true">❦</span><h2>Lokasi Majlis</h2><p>99, Taman Putra 3, Azalea,<br>Sungai Buloh</p><a class="action map-link" href="https://maps.app.goo.gl/uztdhXfQQa1LdxfSA" target="_blank" rel="noopener noreferrer">Buka Google Maps ↗</a></div></section><footer>Dengan penuh kesyukuran, kami menantikan kehadiran anda.</footer></main><nav class="actions" aria-label="Navigasi jemputan"><a class="action" href="#cover">Utama</a><a class="action" href="#details">Jemputan</a><a class="action" href="#calendar">Tarikh</a><a class="action" href="#schedule">Doa</a><a class="action" href="#location">Lokasi</a><button id="music" type="button" aria-pressed="false">♫ Muzik</button></nav><audio id="invitation-audio" src="assets/music.m4a" preload="none" loop></audio><script>const button=document.querySelector('#music'),audio=document.querySelector('#invitation-audio');const intro=document.querySelector('#intro');
+const openInvitation=document.querySelector('#open-invitation');
+const invitationMain=document.querySelector('main');
+const invitationNav=document.querySelector('.actions');
+const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){document.querySelectorAll('.actions a').forEach(link=>{if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}}},{rootMargin:'-15% 0px -45% 0px'});document.querySelectorAll('main>section').forEach(section=>sectionObserver.observe(section));
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+invitationMain.inert=true;
+invitationNav.inert=true;
+let openingStarted=false;
+function revealInvitation(){
+  intro.classList.add('is-done');
+  document.body.classList.remove('intro-active');
+  invitationMain.inert=false;
+  invitationNav.inert=false;
+  const cover=document.querySelector('#cover');
+  cover.setAttribute('tabindex','-1');
+  cover.focus({preventScroll:true});
+  cover.scrollIntoView({behavior:'instant'});
+  setTimeout(()=>intro.remove(),motionPreference.matches?0:750);
+}
+function startInvitation(){
+  if(openingStarted)return;
+  openingStarted=true;
+  openInvitation.disabled=true;
+  intro.classList.add('opening');
+  audio.play().catch(()=>{});
+  if(motionPreference.matches){revealInvitation();return;}
+  // The flap passes behind the paper halfway through its hinge rotation.
+  setTimeout(()=>intro.querySelector('.env-flap')?.classList.add('is-behind'),690);
+  setTimeout(revealInvitation,2750);
+}
+openInvitation.addEventListener('click',startInvitation);
+document.querySelector('#open-invitation-label').addEventListener('click',startInvitation);
+intro.addEventListener('keydown',event=>{if(event.key==='Tab'&&!openingStarted){event.preventDefault();const label=document.querySelector('#open-invitation-label');(document.activeElement===openInvitation?label:openInvitation).focus();}});
+button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){button.textContent='⚠ Muzik tiada';button.setAttribute('aria-pressed','false');alert('Fail muzik belum dimuat naik. Sila tambah assets/music.m4a ke GitHub.')}}else{audio.pause()}});audio.addEventListener('play',()=>{button.textContent='❚❚ Henti';button.setAttribute('aria-pressed','true')});audio.addEventListener('pause',()=>{button.textContent='♫ Muzik';button.setAttribute('aria-pressed','false')});</script></body></html>
